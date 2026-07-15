@@ -1,0 +1,40 @@
+{
+  "name": "axiom-language-support",
+  "displayName": "Axiom Language Support",
+  "description": "Syntax highlighting and editor support for the Axiom language.",
+  "version": "0.1.0",
+  "publisher": "your-publisher",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "keywords": [
+    "axiom",
+    "syntax highlighting"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "axiom",
+        "aliases": [
+          "Axiom",
+          "axiom"
+        ],
+        "extensions": [
+          ".axiom",
+          ".ax"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "axiom",
+        "scopeName": "source.axiom",
+        "path": "./syntaxes/axiom.tmLanguage.json"
+      }
+    ]
+  }
+}

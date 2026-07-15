@@ -1,0 +1,131 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Axiom",
+  "scopeName": "source.axiom",
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#strings" },
+    { "include": "#booleans" },
+    { "include": "#numbers" },
+    { "include": "#builtins" },
+    { "include": "#callables" },
+    { "include": "#type-expressions" },
+    { "include": "#identifiers" },
+    { "include": "#operators-and-punctuation" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.double-slash.axiom",
+          "match": "//.*$"
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.axiom",
+          "begin": "\"",
+          "end": "\"",
+          "patterns": [
+            {
+              "name": "constant.character.escape.axiom",
+              "match": "\\\\(?:[\\\"nrt]|u[0-9A-Fa-f]{4})"
+            }
+          ]
+        }
+      ]
+    },
+    "booleans": {
+      "patterns": [
+        {
+          "name": "constant.language.boolean.axiom",
+          "match": "\\b(?:true|false)\\b"
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.integer.axiom",
+          "match": "\\b[0-9]+\\b"
+        }
+      ]
+    },
+    "builtins": {
+      "patterns": [
+        {
+          "match": "(\\$)(decl|def|call|set|field|field_has|idx|type|id|ret|if|err|assert)\\b",
+          "captures": {
+            "1": { "name": "keyword.operator.callable-prefix.axiom" },
+            "2": { "name": "support.function.builtin.axiom" }
+          }
+        }
+      ]
+    },
+    "callables": {
+      "patterns": [
+        {
+          "match": "(\\$)([A-Za-z_][A-Za-z0-9_]*)\\b",
+          "captures": {
+            "1": { "name": "keyword.operator.callable-prefix.axiom" },
+            "2": { "name": "entity.name.function.axiom" }
+          }
+        }
+      ]
+    },
+    "type-expressions": {
+      "patterns": [
+        {
+          "name": "entity.name.type.axiom",
+          "begin": "(?<=\\$type\\()",
+          "end": "(?=\\))",
+          "patterns": [
+            { "include": "#comments" },
+            { "include": "#strings" },
+            { "include": "#booleans" },
+            { "include": "#numbers" },
+            {
+              "name": "entity.name.type.axiom",
+              "match": "[A-Za-z_][A-Za-z0-9_]*"
+            },
+            { "include": "#operators-and-punctuation" }
+          ]
+        }
+      ]
+    },
+    "identifiers": {
+      "patterns": [
+        {
+          "name": "variable.other.axiom",
+          "match": "\\b[A-Za-z_][A-Za-z0-9_]*\\b"
+        }
+      ]
+    },
+    "operators-and-punctuation": {
+      "patterns": [
+        {
+          "name": "keyword.operator.apply.axiom",
+          "match": ">"
+        },
+        {
+          "name": "punctuation.separator.statement.axiom",
+          "match": ";"
+        },
+        {
+          "name": "punctuation.separator.argument.axiom",
+          "match": ","
+        },
+        {
+          "name": "punctuation.section.group.begin.axiom",
+          "match": "[({]"
+        },
+        {
+          "name": "punctuation.section.group.end.axiom",
+          "match": "[)}]"
+        }
+      ]
+    }
+  }
+}
